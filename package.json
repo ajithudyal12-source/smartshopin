@@ -4,7 +4,7 @@
   "private": true,
   "description": "ShopSmart – Advanced Product Search & Sorting System",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm --prefix server install --include=dev && npm --prefix client install --include=dev",
     "dev": "node start.mjs",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
