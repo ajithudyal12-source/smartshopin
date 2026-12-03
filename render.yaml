@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shopsmart
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: node server/dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true

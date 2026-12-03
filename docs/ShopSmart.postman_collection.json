@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "ShopSmart API Collection",
+    "description": "REST API collection for ShopSmart – Advanced Product Search & Sorting System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "Database Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/db/status" }
+        },
+        {
+          "name": "Seed Catalog",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/catalog/seed" }
+        }
+      ]
+    },
+    {
+      "name": "Products & Catalog",
+      "item": [
+        {
+          "name": "List Products (Filtered & Sorted)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?q=samsung+phone&inStock=true&sort=price_asc&algorithm=merge&page=1&limit=12"
+          }
+        },
+        {
+          "name": "Top-Rated Products (MinHeap Top-K)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/top-rated?k=4"
+          }
+        },
+        {
+          "name": "Compare Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/compare?ids=prod-sam-s25-ultra,prod-app-ip16-pro"
+          }
+        },
+        {
+          "name": "Get Product Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/samsung-galaxy-s25-ultra-phone"
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "List Brands",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/brands" }
+        }
+      ]
+    },
+    {
+      "name": "Search & DSA Lab",
+      "item": [
+        {
+          "name": "Inverted Index Search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/search?q=wireless+headphones&mode=AND&sort=relevance&algorithm=merge"
+          }
+        },
+        {
+          "name": "Trie Autocomplete",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/search/autocomplete?q=gal&limit=7"
+          }
+        },
+        {
+          "name": "Search Engine Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/search/stats" }
+        },
+        {
+          "name": "Binary Search Price Range",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dsa/binary-search?min=200&max=750"
+          }
+        },
+        {
+          "name": "Run DSA Benchmark",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dsa/benchmark?size=1000&sort=price_asc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache & Auth",
+      "item": [
+        {
+          "name": "Cache Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/cache/stats" }
+        },
+        {
+          "name": "Clear Query Cache",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/cache/clear" }
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Rivera\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Toggle Wishlist Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/wishlist/prod-sam-s25-ultra"
+          }
+        }
+      ]
+    }
+  ]
+}

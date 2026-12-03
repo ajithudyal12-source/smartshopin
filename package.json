@@ -1,0 +1,19 @@
+{
+  "name": "shopsmart-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopSmart – Advanced Product Search & Sorting System",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "node start.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "test": "npm run test:server && npm run test:client",
+    "seed": "npm --prefix server run seed"
+  }
+}
